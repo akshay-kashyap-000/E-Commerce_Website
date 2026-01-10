@@ -10,6 +10,7 @@ import { setUser } from '@/redux/userSlice';
 
 const Navbar = () => {
     const {user} = useSelector(store=>store.user);
+    const {cart} = useSelector(store => store.product)
     const accessToken = localStorage.getItem('accessToken')
     const dispatch = useDispatch();
     const navigate = useNavigate();
@@ -48,7 +49,7 @@ const Navbar = () => {
                     </ul>
                     <Link to='/cart' className='relative'>
                     <ShoppingCart/>
-                    <span className='bg-pink-500 absolute text-white -top-3 -right-4 px-2 rounded-full'>0</span>
+                    <span className='bg-pink-500 absolute text-white -top-3 -right-4 px-2 rounded-full'>{cart?.items?.length || 0}</span>
                     </Link>
                     {
                         user ? <Button onClick={logoutHandler} className="bg-pink-500 text-white cursor-pointer">Logout</Button> : <Button className="bg-linear-to-tl from-blue-600 to-purple-600 text-white cursor-pointer" onClick={()=>navigate('/login')}>Login</Button>
